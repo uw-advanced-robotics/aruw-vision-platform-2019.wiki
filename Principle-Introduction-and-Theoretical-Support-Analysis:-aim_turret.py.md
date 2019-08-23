@@ -106,7 +106,7 @@ Yaw: divide the second equation by the first equation and we get ![yawcalc]
 
 Relevant lines: 221-258
 
-We use numpy's `roots` function to solve the 4th order polynomial for t and then use the appropriate trigonometry functions
+We use numpy's `roots` function to solve the 4th order polynomial for t and then use the appropriate trigonometry functions to do the final calculation for pitch and yaw.
 
 [target]: https://latex.codecogs.com/gif.latex?%28x%2C%20y%2C%20z%29%2C%7E%28v_%7Bx%7D%2C%20v_%7By%7D%2C%20v_%7Bz%7D%29%2C%20%28a_%7Bx%7D%2C%20a_%7By%7D%2C%20a_%7Bz%7D%29
 [pitch]: https://latex.codecogs.com/gif.latex?%5Calpha
