@@ -36,9 +36,7 @@ Use the `get_predicted_primary_target_state` function (line 128) and `_predict_c
 
 Our odometry measurements are of the chassis center (named "base_center") and not of the turret base frame. To get measurements in the turret base frame, we must first locate turret base frame in the static frame.
 
-Most importantly, we must get the rotational transformation of the turret base frame relative to the static frame. Since the robot chassis can get tilted on slopes or from mechanical inconsistencies, the yaw and pitch planes are not always parallel and perpendicular to the world horizontal respectively. See image below for an example:
-
-So, to get the correct pitch and yaw bearing, the measurements must be converted into the turret base frame first
+Most importantly, we must get the rotational transformation of the turret base frame relative to the static frame. Since the robot chassis can get tilted on slopes or from mechanical inconsistencies, the yaw and pitch planes are not always parallel and perpendicular to the world horizontal respectively. So, to get the correct pitch and yaw bearing, the measurements must be converted into the turret base frame first
 
 ### Procedure
 
