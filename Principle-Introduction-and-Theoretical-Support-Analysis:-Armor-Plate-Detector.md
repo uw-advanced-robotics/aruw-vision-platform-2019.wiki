@@ -15,6 +15,7 @@ Our project is mainly derived from the underlying approach of YOLO, or You Only 
 ## Detailed Breakdown (Model architecture)
 
 Our proposed model is as below:
+
 ![](https://drive.google.com/uc?export=view&id=1WhQD_tUBW-xzFOnOTY8JYuLMwz-EeWl4)
 
 Figure 1: High-level diagram of the proposed model. The encoder aggressively down samples the input image to greatly reduce the image spatially while maintaining high dimensionality. The Recurrent embedding at latent space allows model to learn temporal information while embedding at input layer provides high resolution input integrated over time. For prediction of smaller objects, YOLO layer is added at latent space and after it is upsampled once for predictions across various size.
@@ -27,12 +28,13 @@ Key Ideas:
 
 ## Detailed Breakdown (Model training)
 
-Our model was trained with 2 RTX 2080 ti in parallel. For improved generalization (Ashia C. Wilson et al.) the model is first trained with Adam optmizer to maximize training time, while later finetuned on SGD optimizer with momentum. For augmentation saturation, exposure, and hue was modified. For loss, we used same loss as YOLOV3(V2):
+Our model was trained with 2 RTX 2080 TIs in parallel. For improved generalization (Ashia C. Wilson et al.) the model is first trained with Adam optmizer to reduce overall training time, while it is later fine-tuned with SGD optimizer with momentum. For saturation, exposure, and hue went through augmentation for increased model generalization. For loss, we used same loss as YOLOV3(V2):
 ![](https://miro.medium.com/max/1068/0*u4UXzV2E_opHIkNs.png)
 
 (source: https://towardsdatascience.com/yolo-v3-object-detection-53fb7d3bfe6b)
 
-[TODO explain above function]
+The first line of the loss computes L2 distance (Mean-Squared Error) of the model's predicted centroids (x,y) against the ground truth, while the second line computes the L2 distance between predicted width and height of each bounding box and the ground truth. The last three lines finally compute the logistic loss of model's prediction to identify if given region has/does not have object(s), and the class probabilities. 
+
 It is important to note that the loss enforces classification loss and localization loss separately, further reducing the need for resolving positive-negative class imbalance with techniques such as hard negative mining or focal loss.
 
 
