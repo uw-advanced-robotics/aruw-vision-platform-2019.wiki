@@ -18,7 +18,7 @@ Our proposed model is as below:
 
 ![](https://drive.google.com/uc?export=view&id=1WhQD_tUBW-xzFOnOTY8JYuLMwz-EeWl4)
 
-Figure 1: High-level diagram of the proposed model. The encoder aggressively down samples the input image to greatly reduce the image spatially while maintaining high dimensionality. The Recurrent embedding at latent space allows model to learn temporal information while embedding at input layer provides high resolution input integrated over time. For prediction of smaller objects, YOLO layer is added at latent space and after it is upsampled once for predictions across various size.
+Figure 1: High-level diagram of the proposed model. The encoder aggressively down samples the input image to greatly reduce the image spatially while maintaining high dimensionality. The Recurrent embedding at latent space allows model to learn temporal information while embedding at input layer provides high resolution input integrated over time. For prediction of smaller objects, YOLO layer is added at latent space and after it is upsampled once for predictions across various size. <span style = "font-size:2em;">
 
 Key Ideas:
 * Encoder uses large-sized kernels with large strides to aggressively down sample input for optimized computational cost
@@ -35,7 +35,7 @@ Our model was trained with 2 RTX 2080 TIs in parallel. For improved generalizati
 
 The first line of the loss computes L2 distance (Mean-Squared Error) of the model's predicted centroids (x,y) against the ground truth, while the second line computes the L2 distance between predicted width and height of each bounding box and the ground truth. The last three lines finally compute the logistic loss of model's prediction to identify if given region has/does not have object(s), and the class probabilities. 
 
-It is important to note that the loss enforces classification loss and localization loss separately, further reducing the need for resolving positive-negative class imbalance with techniques such as hard negative mining or focal loss.
+It is important to note that the loss calculates classification loss and localization loss separately, reducing the need for resolving positive-negative class imbalance with techniques such as hard sample mining or focal loss.
 
 
 Model with best validation loss during was saved as checkpoint for inference.
