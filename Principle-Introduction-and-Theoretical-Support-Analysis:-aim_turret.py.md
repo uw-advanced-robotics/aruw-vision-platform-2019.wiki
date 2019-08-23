@@ -11,6 +11,8 @@ Our robot conditions and assumptions:
 - Friction and air resistance are negligible
 - turret base frame (named "base_turret_home") is the frame of reference from the intersection between the pitch and yaw axes on the robot's turret
 - acceleration due to gravity is a constant -9.8 in the z-direction
+- projectile launch velocity is always constant every shot (defined by `self.BULLET_V`)
+- Using ROS coordinates: +x is straight ahead, +y is left, +z is up
 
 The algorithm first converts the measurements in the static frame into measurements in the turret base frame and then solves for pitch and yaw by solving the parametric equation for time of projectile flight.
 
@@ -67,3 +69,20 @@ Now that the measurements are in the base turret frame, we derive the ballistics
 ### Procedure
 
 Relevant lines: 221-258
+
+Let t be time, L be barrel length, V be projectile launch velocity.
+
+Let ![vtarget] be the target position, velocity and acceleration in base turret frame
+
+Let ![pitch] be pitch, ![yaw] be yaw. 0 pitch is horizontal with positive direction going up and 0 yaw is straight ahead with ccw direction being positive.
+
+Let (a, b, c) be the acceleration due to gravity in base turret frame
+
+Assume the projectile leaves the barrel at t=0. Equate the path of the projectile to the path of the target:
+
+![large_1]
+
+[vtarget]: http://chart.apis.google.com/chart?cht=tx&chl=(x,y,z),(v_{x},v_{y},v_{z}),(a_{x},a_{y},a_{z})
+[pitch]: http://chart.apis.google.com/chart?cht=tx&chl=\alpha
+[yaw]: http://chart.apis.google.com/chart?cht=tx&chl=\beta
+[large_1]: http://chart.apis.google.com/chart?cht=tx&chl=\begin{pmatrix}x\\%2Bv_{x}t+\frac{1}{2}a_{x}t^{2}\\\0\\\0\end{pmatrix}=\begin{pmatrix}0\\\0\\\0\end{pmatrix}
