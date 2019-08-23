@@ -32,11 +32,13 @@ Our model was trained with 2 RTX 2080 ti in parallel. For improved generalizatio
 
 (source: https://towardsdatascience.com/yolo-v3-object-detection-53fb7d3bfe6b)
 
+[TODO explain above function]
 It is important to note that the loss enforces classification loss and localization loss separately, further reducing the need for resolving positive-negative class imbalance with techniques such as hard negative mining or focal loss.
 
 
 Model with best validation loss during was saved as checkpoint for inference.
 
-
+[TODO BINARY WEIGHT QUANTIZATION(XNOR)]
+[TODO POSSIBLE IMPROVEMENTS]
 
 
