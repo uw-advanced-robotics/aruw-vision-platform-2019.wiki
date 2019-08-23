@@ -31,6 +31,7 @@ Our model was trained with 2 RTX 2080 ti in parallel. For improved generalizatio
 ![](https://miro.medium.com/max/1068/0*u4UXzV2E_opHIkNs.png)
 
 (source: https://towardsdatascience.com/yolo-v3-object-detection-53fb7d3bfe6b)
+
 It is important to note that the loss enforces classification loss and localization loss separately, further reducing the need for resolving positive-negative class imbalance with techniques such as hard negative mining or focal loss.
 
 
