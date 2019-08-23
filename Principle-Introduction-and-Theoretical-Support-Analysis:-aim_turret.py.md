@@ -120,6 +120,8 @@ d. Account for variable projectile launch velocities.
 
 e. Simplify calculations if we change to a IMU on turret setup
 
+f. Investigate sources of lag so that we can remove the +0.03 fudge factor
+
 [target]: https://latex.codecogs.com/gif.latex?%28x%2C%20y%2C%20z%29%2C%7E%28v_%7Bx%7D%2C%20v_%7By%7D%2C%20v_%7Bz%7D%29%2C%20%28a_%7Bx%7D%2C%20a_%7By%7D%2C%20a_%7Bz%7D%29
 [pitch]: https://latex.codecogs.com/gif.latex?%5Calpha
 [yaw]: https://latex.codecogs.com/gif.latex?%5Cbeta
