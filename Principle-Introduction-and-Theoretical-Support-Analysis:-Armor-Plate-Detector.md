@@ -8,6 +8,7 @@ Our plate detector project is based on the following research/projects:
 * Joseph Redmon, Ali Farhadi (2016), YOLO 9000: YOLO9000: Better, Faster, Stronger
 * Joseph Redmon, Ali Fahardi (2018), YOLOv3: An Incremental Improvement
 * Mohammad Rastegari, Vicente Ordonez, Joseph Redmon, Ali Farhadi (2016), XNOR-Net: ImageNet Classification Using Binary Convolutional Neural Networks
+* Ashia C. Wilson, Rebecca Roelofs, Mitchell Stern, Nathan Srebro, Benjamin Recht (2017), The Marginal Value of Adaptive Gradient Methods in Machine Learning
 
 Our project is mainly derived from the underlying approach of YOLO, or You Only Look Once, a state-of-the-art single stage detector for object detection. The over-arching idea behind all 3 version are equivalent, to use Fully Covolutional layers to generate set of bounding boxes indicating their class probabilities and location. Furthermore, our proposed method is integrated with a set of recurrent layers to enforce temporal understanding, which improved its overall performance at deployment. To reduce the computational cost for optimal run time speed the encoder model aggressively down samples input RGB image to a small latent space, while holding sufficient information for bounding box predictions. Finally, model inference speed was further optimized with the implementation of XNOR operation with binary weights in a certain set of layers to further reduce computational cost.
 
@@ -26,6 +27,14 @@ Key Ideas:
 
 ## Detailed Breakdown (Model training)
 
+Our model was trained with 2 RTX 2080 ti in parallel. For improved generalization (Ashia C. Wilson et al.) the model is first trained with Adam optmizer to maximize training time, while later finetuned on SGD optimizer with momentum. For augmentation saturation, exposure, and hue was modified. For loss, we used same loss as YOLOV3(V2):
+![](https://miro.medium.com/max/1068/0*u4UXzV2E_opHIkNs.png)
+
+(source: https://towardsdatascience.com/yolo-v3-object-detection-53fb7d3bfe6b)
+It is important to note that the loss enforces classification loss and localization loss separately, further reducing the need for resolving positive-negative class imbalance with techniques such as hard negative mining or focal loss.
+
+
+Model with best validation loss during was saved as checkpoint for inference.
 
 
 
