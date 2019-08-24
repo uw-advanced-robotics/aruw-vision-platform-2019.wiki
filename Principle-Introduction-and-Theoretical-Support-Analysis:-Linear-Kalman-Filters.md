@@ -28,13 +28,13 @@ Standard Kalman Filter notation:
 
 ![Pk] - error covariances, P, at timestep k
 
-@ denotes matrix multiplication
+**@** denotes matrix multiplication
 
 We will use **d** to denote the number of state parameters and **m** to denote the number of measurement parameters.
 
 We use OpenCV's implementation of the Kalman Filter.
 
-A Simple linear Kalman filter estimates the state at each timestep, ![xk], by the following process. It first makes an estimation of the current state using the transition model: predicted state = transition matrix @ previous state vector + control matrix @ control vector. This is typically called the 'predict step'. We denote this predicted state at timestep k as ![xprimek]:
+A Simple linear Kalman filter estimates the state at each timestep, ![xk], by the following process. It first makes an estimation of the current state using the transition model: **predicted state = transition matrix @ previous state vector + control matrix @ control vector**. This is typically called the 'predict step'. We denote this predicted state at timestep k as ![xprimek]:
 
 ![transition]
 
@@ -44,7 +44,7 @@ We don't use the control matrix and control vector so this simplifies to
 
 for us.
 
-After obtaining ![xprimek], the filter obtains a more accurate reading by correcting it using the measurements acquired on this timestep. This is typically called the 'update step'. First it obtains what the measurements should be on this timestep based on the predicted ![xprimek]: predicted measurements = measurement matrix @ predicted state. We denote this predicted measurement at timestep k as ![zprimek].
+After obtaining ![xprimek], the filter obtains a more accurate reading by correcting it using the measurements acquired on this timestep. This is typically called the 'update step'. First it obtains what the measurements should be on this timestep based on the predicted ![xprimek]: **predicted measurements = measurement matrix @ predicted state**. We denote this predicted measurement at timestep k as ![zprimek].
 
 ![measurement]
 
@@ -64,7 +64,9 @@ While the linear Kalman filter is optimal for linear processes, it is obvious th
 
 We've made a temporary workaround by resetting the Kalman filters when the error covariances get too large. However, this is clearly not ideal and we will be exploring state tracking and filtering algorithms more suited to our use case, such as the Extended Kalman Filter, Unscented Kalman Filter, Particle Filter, or even just moving averages, this next season. 
 
-There are other problems and mistakes we made in our implementation of the linear Kalman filters as well, and we will detail them in the individual sections below.
+We also did not spend enough time tuning the noise covariances, process noise ![Qk] and measurement noise ![Rk], of our Kalman Filters.
+
+There are other problems and mistakes we made in our implementation of the linear Kalman filters as well, and we will detail them in the individual sections below. We hope that other teams can learn from these mistakes and build upon them. 
 
 [xk]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D
 [Fk]: https://latex.codecogs.com/gif.latex?F_%7Bk%7D
