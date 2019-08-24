@@ -74,7 +74,7 @@ We hope that other teams can study these mistakes and build upon them.
 
 ## Odometry
 
-All our measurements use the ROS coordinate system (+x forward, +y left, +z up) and radians for angular values. 
+All our measurements use the ROS coordinate system (+x forward, +y left, +z up) and radians for angular values. For angular values, positive is always counter-clockwise, i.e. the direction of your finger grip when pointing your **right** thumb in the direction of the axis.  
 
 ### Four wheel odometry
 
