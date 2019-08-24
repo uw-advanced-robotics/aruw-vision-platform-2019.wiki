@@ -27,7 +27,7 @@ _Figure 2: High-level diagram of the proposed model. The encoder aggressively do
 
 ## Detailed Breakdown (Encoder)
 
-Our encoder is a 11-layer CNN. At initial stage, 9x9 kernels with stride of 4 aggressively downsample the input into much smaller spatial domain. RCNN layer, a recurrent layer that supports convolutional feature space, provides temporal information at both input and at latent space. Upsampling is added at the end to distribute FLOPs across the model while allowing the YOLO layer to be fed high-resolution input for smaller objects.
+Our encoder is a 11-layer CNN. At initial stage, 9x9 kernels with stride of 4 aggressively downsample the input into much smaller spatial domain. The initial stage is then followed by set of standard convolutions with 3x3 kernels with a stride of 1. RCNN layer, a recurrent layer that supports convolutional feature space, provides temporal information at both input and at latent space. Upsampling is added at the end to distribute FLOPs across the model while allowing the YOLO layer to be fed high-resolution input for smaller objects. At the end of each layer leaky ReLU activation function is applied.
 
 ## Detailed Breakdown (Model training)
 
