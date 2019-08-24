@@ -44,3 +44,5 @@ Refer to line 40 of `aim_turret.py` for the function definition.
 
 - Clustering algorithm so that we can determine which plates belong to the same robot
 - Experiment with using a tracker to improve target correlation instead of relying on detections + distance to predictions alone
+- Tune our current `target_rank_fn`
+- Experiment with different `target_rank_fn`s to match different needs
