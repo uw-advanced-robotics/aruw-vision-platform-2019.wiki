@@ -54,11 +54,9 @@ c. Invert q1 and q2 for ease of frame transforms. Since `static frame --q2--q1--
 
 Relevant lines: 197-218
 
-a. Obtain the target's relative translations by subtracting our own position and velocities from the target's and then multiplying them by q1-inverse then q2-inverse
+a. Obtain the target's position, velocity and acceleration relative to the base turret frame by subtracting our own position, velocities and accelerations from the target's and then multiplying them by q1-inverse then q2-inverse. Note: for production we currently have target acceleration set to 0 due to there being [too much noise for acceleration in our target tracking Kalman Filters](https://github.com/WasabiFan/aruw-vision-platform-2019/wiki/Principle-Introduction-and-Theoretical-Support-Analysis:-Linear-Kalman-Filters#the-big-problems).
 
-b. Obtain the target's relative acceleration by multiplying its acceleration in the static frame by q1-inverse then q2-inverse
-
-c. Do the same for gravity acceleration by multiplying (0, 0, -9.8) by q1-inverse then q2-inverse
+b. Obtain acceleration due to gravity in the turret base frame by multiplying (0, 0, -9.8) by q1-inverse then q2-inverse
 
 ## 4. Ballistics calculation
 
@@ -72,7 +70,7 @@ Let ![target] be the target position, velocity and acceleration in base turret f
 
 Let ![pitch] be pitch, ![yaw] be yaw. 0 pitch is horizontal with positive direction going up and 0 yaw is straight ahead with ccw direction being positive.
 
-Let (a, b, c) be the acceleration due to gravity in base turret frame
+Let (a, b, c) be acceleration due to gravity in base turret frame
 
 Assume the projectile leaves the barrel at t=0. Equate the path of the target to the path of the projectile:
 
