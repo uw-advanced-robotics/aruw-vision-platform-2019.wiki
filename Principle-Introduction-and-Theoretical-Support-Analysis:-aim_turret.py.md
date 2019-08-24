@@ -72,7 +72,7 @@ Let ![pitch] be pitch, ![yaw] be yaw. 0 pitch is horizontal with positive direct
 
 Let (a, b, c) be the acceleration due to gravity in base turret frame
 
-Assume the projectile leaves the barrel at t=0. Equate the path of the projectile to the path of the target:
+Assume the projectile leaves the barrel at t=0. Equate the path of the target to the path of the projectile:
 
 ![large_1]
 
