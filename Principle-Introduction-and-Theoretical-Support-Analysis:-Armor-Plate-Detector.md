@@ -32,7 +32,7 @@ Our encoder is a 11-layer CNN. At initial stage, 9x9 kernels with stride of 4 ag
 
 Our model was trained with 2 RTX 2080 TIs in parallel. For improved generalization (Ashia C. Wilson et al.) the model is first trained with an Adam optmizer to reduce overall training time, while it is later fine-tuned with SGD optimizer with momentum. For augmentation saturation, exposure, and hue was used to strengthen the model against overfitting. For loss, we used same loss as YOLO V3/V2:
 
-<p align="center"><img src=https://miro.medium.com/max/1068/0*u4UXzV2E_opHIkNs.png width="65%" height="65%"></p>
+<p align="center"><img src=https://miro.medium.com/max/1068/0*u4UXzV2E_opHIkNs.png width="75%" height="75%"></p>
 
 _Figure 3: Optimization loss for YOLO(source: https://towardsdatascience.com/yolo-v3-object-detection-53fb7d3bfe6b)_
 
@@ -44,7 +44,7 @@ It is important to note that the loss calculates object probability, classificat
 
 Neural Networks are normally trained with FP32, and a popular approach to increasing model inference speed and reducing its size is quantization - where instead of FP32, the model can instead compute with FP16, INT8 or even INT4, essentially creating a trade-off between inference speed and accuracy. XNOR-Net maximizes this approach with the use of binary as the model's main datatype, introducing up to even 32X increase in inference speed on a CPU-based platform. Inspired from this, we utilize XNOR-based quantization in certain layers to further improve computational cost. 
 
-<p align="center"><img src=https://devblogs.nvidia.com/wp-content/uploads/2017/04/TensorRT1_perf.png width="35%" height="35%"></p>
+<p align="center"><img src=https://devblogs.nvidia.com/wp-content/uploads/2017/04/TensorRT1_perf.png width="45%" height="45%"></p>
 
 _Figure 4: NVIDIA's diagram comparing inference speed of different datatypes (source: https://devblogs.nvidia.com/deploying-deep-learning-nvidia-tensorrt/)_
 
