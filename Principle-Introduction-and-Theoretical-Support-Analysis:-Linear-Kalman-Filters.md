@@ -66,7 +66,33 @@ We've made a temporary workaround by resetting the Kalman filters when the error
 
 We also did not spend enough time tuning the noise covariances, process noise ![Qk] and measurement noise ![Rk], of our Kalman Filters.
 
-There are other problems and mistakes we made in our implementation of the linear Kalman filters as well, and we will detail them in the individual sections below. We hope that other teams can learn from these mistakes and build upon them. 
+There are other problems and mistakes we made in our implementation of the linear Kalman filters as well, and we will detail them in the individual sections below.
+
+We hope that other teams can study these mistakes and build upon them.
+
+# Detailed Breakdown
+
+## Odometry
+
+### Four wheel odometry
+
+Four wheel odometry keeps track of the odometry data of all four wheel mecanum drive robots using data from wheel motor encoders and the IMU onboard the MCB Type A. We primarily referred to [this paper](https://dacemirror.sci-hub.tw/journal-article/7eee4f02b97da1bba632b6e57aa7856e/conduraru2014.pdf) for the math to calculate the robot's odometry. In particular, we used equation (2) and fig. 3 on the pages labelled 589 and 590 
+
+#### Relevant files: 
+- `aruw_odometry/src/four_wheel_mecanum_drive.py`
+
+#### Kalman filters:
+We use 2 Kalman filters. One Kalman filter is in the chassis frame of reference while the other Kalman filter is in the IMU frame of reference. 
+
+**Chassis Kalman Filter**
+
+state vector ![xk]: ![s]
+
+#### Areas for improvement:
+
+- Using 2 separate Kalman filters to keep track of odometry was a big mistake. We should be combining the measurements into a single Kalman filter and let the filter do the error correction instead of manually doing error correction and relative calculations. To do this, we need to use an Extended Kalman Filter and define the function that maps all the current odometry state variables - linear and angular position and twist, to the next predicted state. For example, we currently use the four wheel odometry's chassis yaw predictions to calculate relative vx and vy. However, if we had used an Extended Kalman Filter, the state transition mathematical function would capture how the current state's yaw affects the predicted vx. 
+
+- Consider adding in user commands as a control vector for greater accuracy. However, these commands will likely have to be filtered due to latency. 
 
 [xk]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D
 [Fk]: https://latex.codecogs.com/gif.latex?F_%7Bk%7D
