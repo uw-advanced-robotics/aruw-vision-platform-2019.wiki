@@ -134,7 +134,7 @@ Measurements ![zk]:
 
 ![zi]
 
-Measurements are raw measurements from the IMU onboard the MCB Type A, except ![om_wheels], which is obtained from the state estimate of the chassis kalman filter.
+Measurements are raw measurements from the IMU onboard the MCB Type A, except ![om_wheels], which is obtained from the state estimate of the chassis kalman filter. The purpose of ![om_wheels] is to double as a measurement for ![om_z] to mitigate yaw drift since we do not use the magnetometer to do so.
 
 Measurement Matrix ![Hk]:
 
@@ -289,3 +289,4 @@ Process and measurement noise covariances were not well-tuned.
 [st]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20x%5C%5C%20y%5C%5C%20z%5C%5C%20v_%7Bx%7D%5C%5C%20v_%7By%7D%5C%5C%20v_%7Bz%7D%5C%5C%20a_%7Bx%7D%5C%5C%20a_%7By%7D%5C%5C%20a_%7Bz%7D%20%5Cend%7Bpmatrix%7D
 [zt]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20x%5C%5C%20y%5C%5C%20z%20%5Cend%7Bpmatrix%7D
 [Ht]: https://latex.codecogs.com/gif.latex?H_%7Bk%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
+[om_z]: https://latex.codecogs.com/gif.latex?%5Comega_%7Bz%7D
