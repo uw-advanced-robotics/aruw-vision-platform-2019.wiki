@@ -74,6 +74,8 @@ We hope that other teams can study these mistakes and build upon them.
 
 ## Odometry
 
+All our measurements use the ROS coordinate system (+x forward, +y left, +z up) and radians for angular values. 
+
 ### Four wheel odometry
 
 Four wheel odometry keeps track of the odometry data of all four wheel mecanum drive robots using data from wheel motor encoders and the IMU onboard the MCB Type A. We primarily referred to [this paper](https://dacemirror.sci-hub.tw/journal-article/7eee4f02b97da1bba632b6e57aa7856e/conduraru2014.pdf) for the math to calculate the robot's odometry. In particular, we used equation (2) and fig. 3 on the pages labelled 589 and 590 (page 3 and 4 on the PDF linked).
@@ -88,7 +90,9 @@ Per common notation, v for velocity, a for acceleration, ![omega] for angular ve
 
 **Chassis Kalman Filter**
 
-State vector ![xk]: ![s4]
+State vector ![xk]:
+
+![s4]
 
 Transition Matrix ![Fk]:
 
@@ -96,7 +100,9 @@ Transition Matrix ![Fk]:
 
 ![F4]
 
-Measurements ![zk]: ![z4]
+Measurements ![zk]: 
+
+![z4]
 
 Measurements are calculated from the wheel RPMs
 
@@ -108,7 +114,9 @@ Process and measurement noise covariances were not well-tuned.
 
 **IMU Kalman Filter**: 
 
-State vector ![xk]: ![si]
+State vector ![xk]:
+
+![si]
 
 Transition Matrix ![Fk]:
 
@@ -116,13 +124,73 @@ Transition Matrix ![Fk]:
 
 ![Fi]
 
-Measurements ![zk]: ![zi]
+Measurements ![zk]:
+
+![zi]
 
 Measurements are raw measurements from the IMU onboard the MCB Type A, except ![om_wheels], which is obtained from the state estimate of the chassis kalman filter.
 
 Measurement Matrix ![Hk]:
 
 ![Hi]
+
+Process and measurement noise covariances were not well-tuned. 
+
+### Sentry odometry
+
+Like four wheel odometry, sentry odometry keeps track of the odometry data of the sentry robot using data from wheel motor encoders and the IMU onboard the MCB Type A. The calculations were simpler since movement of the robot is confined to a single plane.
+
+#### Relevant files: 
+- `aruw_odometry/src/sentinel_drive.py`
+
+#### Kalman filters:
+Again, we use 2 Kalman filters. One Kalman filter is in the chassis frame of reference while the other Kalman filter is in the IMU frame of reference. 
+
+**Chassis Kalman Filter**
+
+State vector ![xk]:
+
+![ss]
+
+Transition Matrix ![Fk]:
+
+![deltat]
+
+![Fs]
+
+Measurements ![zk]: 
+
+![zs]
+
+Measurements are calculated by averaging the wheel RPMs
+
+Measurement Matrix ![Hk]:
+
+![Hs]
+
+Process and measurement noise covariances were not well-tuned. 
+
+**IMU Kalman Filter**: 
+
+State vector ![xk]:
+
+![si]
+
+Transition Matrix ![Fk]:
+
+![deltat]
+
+![Fi]
+
+Measurements ![zk]:
+
+![zsi]
+
+Measurements are raw measurements from the IMU onboard the MCB Type A
+
+Measurement Matrix ![Hk]:
+
+![Hsi]
 
 Process and measurement noise covariances were not well-tuned. 
 
@@ -164,3 +232,9 @@ Process and measurement noise covariances were not well-tuned.
 [Hi]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
 [om_wheels]: https://latex.codecogs.com/gif.latex?%5Comega_%7Bz%7D%7Ewheels
 [zi]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20roll%5C%5C%20pitch%5C%5C%20yaw%5C%5C%20%5Comega%7Bx%7D%5C%5C%20%5Comega%7By%7D%5C%5C%20%5Comega%7Bz%7D%5C%5C%20%5Comega%7Bz%7D%7Ewheels%20%5Cend%7Bpmatrix%7D
+[ss]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20x%5C%5C%20y%5C%5C%20v_%7Bx%7D%5C%5C%20v_%7By%7D%5C%5C%20a_%7Bx%7D%5C%5C%20a_%7By%7D%20%5Cend%7Bpmatrix%7D
+[Fs]: https://latex.codecogs.com/gif.latex?F_%7Bk%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%20%5Cfrac%7B1%7D%7B2%7D%5Cdelta_%7Bt%7D%5E%7B2%7D%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%20%5Cfrac%7B1%7D%7B2%7D%5Cdelta_%7Bt%7D%5E%7B2%7D%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%5C%5C%20%5Cend%7Bbmatrix%7D
+[Hs]: https://latex.codecogs.com/gif.latex?H_%7Bk%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
+[zs]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20v_%7Bx%7D%5C%5C%20v_%7By%7D%20%5Cend%7Bpmatrix%7D
+[zsi]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20roll%5C%5C%20pitch%5C%5C%20yaw%5C%5C%20%5Comega_%7Bx%7D%5C%5C%20%5Comega_%7By%7D%5C%5C%20%5Comega_%7Bz%7D%20%5Cend%7Bpmatrix%7D
+[Hsi]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
