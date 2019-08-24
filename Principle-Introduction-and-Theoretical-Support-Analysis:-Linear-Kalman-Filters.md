@@ -1,6 +1,10 @@
 # Introduction 
 
-We keep track of our own odometry and tracked targets using simple linear kalman filters. All our kalman filters assume a constant acceleration model. We believe DJI has published a comprehensive article on the theory of linear kalman filters on the RoboMaster forums before last year so we will just give a brief introduction. There were multiple problems that we were unable to resolve this season so this page will be dedicated more to what we got wrong and the possible areas of improvement.
+We keep track of our own odometry and tracked targets using simple linear kalman filters. All our kalman filters use a constant acceleration model.
+
+We believe DJI has published a comprehensive article on the theory of linear kalman filters on the RoboMaster forums before last year so we will only be giving a brief introduction theory-wise.
+
+There were multiple problems that we were unable to resolve this season so this page will be dedicated more to what we got wrong and the possible areas of improvement.
 
 # Theory Summary
 
