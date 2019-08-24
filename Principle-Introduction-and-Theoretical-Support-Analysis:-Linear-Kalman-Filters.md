@@ -54,7 +54,7 @@ It then calculates, ![yk], the difference between the actual measurement, ![zk],
 
 The Kalman gain is then also used to give the optimal estimates for the error covariances, ![Pk].
 
-We've skipped presenting all the maths relating to the calculating of covariance estimates because their derivation and presentation are pretty lengthy.
+We've skipped presenting all the maths relating to the calculating of covariance estimates because their derivation and presentation are pretty lengthy, and RoboMaster has published an article on this before.
 
 However, intuitively, the Kalman gain, ![Kk], is a **d** x **m** matrix that maps from measurement space into state space, and it gives a measure of how much the filter trusts the measurement, ![zk], over the prediction, ![xprimek]. Kalman gain increases with a larger process noise, ![Qk], and decreases with a larger measurement noise, ![Rk]. At the extreme where ![Kk] is a zero matrix, the update step above becomes ![nomeas] and the measurement is completely discarded. On the other extreme, ![Kk] converges to the pseudo inverse of ![Hk], and the new state is just based on the measurement.
 
