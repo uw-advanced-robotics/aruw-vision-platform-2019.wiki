@@ -1,5 +1,3 @@
-## File/folder structure
-
 ```
 .
 ├── README.md
