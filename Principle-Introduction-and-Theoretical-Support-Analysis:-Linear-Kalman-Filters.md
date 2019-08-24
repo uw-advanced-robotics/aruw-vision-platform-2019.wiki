@@ -62,7 +62,9 @@ However, intuitively, the Kalman gain, ![Kk], is a **d** x **m** matrix that map
 
 While the linear Kalman filter is optimal for linear processes, it is obvious that robot movement is a non-linear process. Since our constant acceleration model for robot movement is wrong, error covariances, ![Pk], constantly increase in magnitude, and eventually our Kalman filter diverges.
 
-We've made a temporary workaround by resetting the Kalman filters when the error covariances get too large. However, this is clearly not ideal and we will be exploring state tracking and filtering algorithms more suited to our use case, such as the Extended Kalman Filter, Unscented Kalman Filter, Particle Filter, or even just moving averages, this next season. 
+We've made a temporary workaround by resetting the Kalman filters when the error covariances get too large. However, this is clearly not ideal.
+
+As such, we will be exploring other state tracking and filtering algorithms more suited to our use case, such as the Extended Kalman Filter, Unscented Kalman Filter, Particle Filter, or even just moving averages, this next season. 
 
 We also did not spend enough time tuning the noise covariances, process noise ![Qk] and measurement noise ![Rk], of our Kalman Filters.
 
@@ -162,7 +164,7 @@ Measurements ![zk]:
 
 ![zs]
 
-Measurements are calculated by averaging the wheel RPMs
+Measurements are calculated by averaging the wheel RPMs and then using yaw readings from the IMU to determine direction.
 
 Measurement Matrix ![Hk]:
 
@@ -196,7 +198,9 @@ Process and measurement noise covariances were not well-tuned.
 
 #### Areas for improvement:
 
-- Using 2 separate Kalman filters to keep track of odometry was a big mistake. We should be combining the measurements into a single Kalman filter and let the filter do the error correction instead of manually doing error correction and relative calculations. To do this, we need to use an Extended Kalman Filter and define the function that maps all the current odometry state variables - linear and angular position and twist, to the next predicted state. For example, we currently use the four wheel odometry's chassis yaw predictions to calculate relative vx and vy. However, if we had used an Extended Kalman Filter, the state transition mathematical function would simply capture how the current state's yaw affects the predicted vx. 
+- Using 2 separate Kalman filters to keep track of odometry was a big mistake. We should be combining the measurements into a single Kalman filter and let the filter do the relative calculations instead of manually doing the relative calculations. For example, we currently use the four wheel odometry's yaw predictions from the chassis kalman filter to calculate relative vx and vy.
+
+To do this, one possible option is an Extended Kalman Filter which would require us to define the function that maps all the current odometry state variables - linear and angular position, velocity and acceleration - to the next predicted state. In the case above, if we had used an Extended Kalman Filter, the state transition mathematical function would simply capture how the current state's yaw affects the predicted vx. 
 
 - Experiment with variable process and measurement covariances (![Qk] and ![Rk]) that vary with ![deltatalone]
 
@@ -229,7 +233,7 @@ Measurements ![zk]:
 
 ![zt]
 
-Measurements are calculated by converting 3-D readings from our depth camera into the static frame.
+Measurements are calculated by converting 3-D readings from the camera frame into the static frame.
 
 Measurement Matrix ![Hk]:
 
