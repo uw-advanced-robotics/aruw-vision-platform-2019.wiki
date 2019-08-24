@@ -15,18 +15,18 @@ This page presents the algorithm we use for persistent target tracking. Our syst
 
 ## aim_turret.py
 
-1. Calls the darknet detector to build `frame_targets` on line 101
-2. Passes `frame_targets` to `target_tracker` to do the tracking update presented above on line 102
+1. Calls the darknet detector to build `frame_targets`, line 101
+2. Passes `frame_targets` to `target_tracker` to do the tracking update presented above, line 102
 
 ## target_tracker.py
 
-1. Predicts the states of all its existing target ahead to the new frame's timestamp on lines 129-131
-2. Sorts the remaining existing targets and picks the closest to the newly detected target on lines 157-159
-3. Checks if the distance is within the threshold limit and initialize new target if it is not on lines 161-166
-4. Updates tracking for the successfully matched existing target and removes it from `existing_predictions` on lines 168-171
-5. Checks if the primary target currently exists on line 179
-6. Removes unmatched tracked targets that have exceeded the time threshold from `_tracked_targets` and updates the tracking states of those that have not yet exceeded the time threshold with their predicted states on lines 180-187
-7. If primary target does not current exist or was removed, choose new primary target on lines 189-190
+1. Predicts the states of all its existing target ahead to the new frame's timestamp, lines 129-131
+2. Sorts the remaining existing targets and picks the closest to the newly detected target, lines 157-159
+3. Checks if the distance is within the threshold limit and initialize new target if it is not, lines 161-166
+4. Updates tracking for the successfully matched existing target and removes it from `existing_predictions`, lines 168-171
+5. Checks if the primary target currently exists, line 179
+6. Removes unmatched tracked targets that have exceeded the time threshold from `_tracked_targets` and updates the tracking states of those that have not yet exceeded the time threshold with their predicted states, lines 180-187
+7. If primary target does not current exist or was removed, choose new primary target, lines 189-190
 
 # Primary target selection
 
