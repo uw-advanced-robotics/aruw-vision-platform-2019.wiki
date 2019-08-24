@@ -29,6 +29,7 @@ Key Ideas:
 ## Detailed Breakdown (Model training)
 
 Our model was trained with 2 RTX 2080 TIs in parallel. For improved generalization (Ashia C. Wilson et al.) the model is first trained with Adam optmizer to reduce overall training time, while it is later fine-tuned with SGD optimizer with momentum. For saturation, exposure, and hue went through augmentation for increased model generalization. For loss, we used same loss as YOLOV3(V2):
+
 ![](https://miro.medium.com/max/1068/0*u4UXzV2E_opHIkNs.png)
 
 (source: https://towardsdatascience.com/yolo-v3-object-detection-53fb7d3bfe6b)
