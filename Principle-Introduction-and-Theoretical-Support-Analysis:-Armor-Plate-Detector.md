@@ -18,7 +18,7 @@ Our proposed model is as below:
 
 ![](https://drive.google.com/uc?export=view&id=1WhQD_tUBW-xzFOnOTY8JYuLMwz-EeWl4)
 
-Figure 1: High-level diagram of the proposed model. The encoder aggressively down samples the input image to greatly reduce the image spatially while maintaining high dimensionality. The Recurrent embedding at latent space allows model to learn temporal information while embedding at input layer provides high resolution input integrated over time. For prediction of smaller objects, YOLO layer is added at latent space and after it is upsampled once for predictions across various size. <span style = "font-size:2em;">
+_Figure 1: High-level diagram of the proposed model. The encoder aggressively down samples the input image to greatly reduce the image spatially while maintaining high dimensionality. The Recurrent embedding at latent space allows model to learn temporal information while embedding at input layer provides high resolution input integrated over time. For prediction of smaller objects, YOLO layer is added at latent space and after it is upsampled once for predictions across various size._
 
 Key Ideas:
 * Encoder uses large-sized kernels with large strides to aggressively down sample input for optimized computational cost
