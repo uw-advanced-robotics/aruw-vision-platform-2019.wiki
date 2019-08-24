@@ -108,7 +108,7 @@ Relevant lines: 221-258
 
 We use numpy's `roots` function to solve the 4th order polynomial for t and then use the appropriate trigonometry functions to do the final calculation for pitch and yaw.
 
-# Areas for improvement
+# Areas for improvement/ Roadmap
 
 a. Performance measurement
 
