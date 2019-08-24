@@ -30,7 +30,11 @@ This page presents the algorithm we use for persistent target tracking. Our syst
 
 # Primary target selection
 
-The constructor of `TargetTracker` takes a `target_rank_fn` function reference argument that is used as the key for selecting the primary target. Our `target_rank_fn` is currently a weighted sum of distance away from the turret and the skew angle of the target. `TargetTracker` therefore designates the easiest target to hit as the primary target since close and unskewed targets will be ranked first. 
+The constructor of `TargetTracker` takes a `target_rank_fn` function reference argument that is used as the key for selecting the primary target.
+
+Our `target_rank_fn` is currently a weighted sum of distance away from the turret and the skew angle of the target. `TargetTracker` therefore designates the easiest target to hit as the primary target since close and unskewed targets will be ranked first. 
+
+Refer to line 40 of `aim_turret.py` for the function definition.
 
 # Areas for improvement/ Roadmap
 
