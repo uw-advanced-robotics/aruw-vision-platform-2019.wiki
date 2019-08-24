@@ -16,7 +16,7 @@ Our project is mainly derived from YOLO, or You Only Look Once, a state-of-the-a
 
 _Figure 1: Bounding box prediction of YOLO(source: https://towardsdatascience.com/review-yolov3-you-only-look-once-object-detection-eab75d7a1ba6)_
 
-Furthermore, our proposed method utilizes a set of recurrent layers to integrate temporal understanding, which improved overall performance. To optimized inference speed the encoder model aggressively down samples input RGB image to a small latent space. Lastly, the use of XNOR-Net's binary weight operation and FP16 inference using Tensor core further reduced computational cost.
+Furthermore, our proposed method utilizes a set of recurrent layers to integrate temporal understanding, which improved overall performance. To optimize inference speed the encoder model aggressively down samples input RGB image to a small latent space. Lastly, the use of XNOR-Net's binary weight operation and FP16 inference using Tensor core further reduced computational cost.
 
 ## Detailed Breakdown (Model architecture)
 
