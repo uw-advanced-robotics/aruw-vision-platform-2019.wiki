@@ -70,7 +70,7 @@ We've made a temporary workaround by resetting the Kalman filters when the error
 
 As such, we will be exploring other state tracking and filtering algorithms more suited to our use case, such as the Extended Kalman Filter, Unscented Kalman Filter, Particle Filter, or even just moving averages, this next season. 
 
-We also did not spend enough time tuning the noise covariances, process noise ![Qk] and measurement noise ![Rk], of our Kalman Filters.
+We also did not spend enough time tuning the noise covariances (process noise ![Qk] and measurement noise ![Rk]) of our Kalman Filters.
 
 There were other problems and mistakes that we made in our implementation of the linear Kalman filters as well, and we will detail them in the individual sections below.
 
@@ -110,7 +110,7 @@ Measurements ![zk]:
 
 ![z4]
 
-Measurements are calculated from the wheel RPMs
+Measurements are calculated from the wheel RPMs using the formula detailed in the paper reference above.
 
 Measurement Matrix ![Hk]:
 
