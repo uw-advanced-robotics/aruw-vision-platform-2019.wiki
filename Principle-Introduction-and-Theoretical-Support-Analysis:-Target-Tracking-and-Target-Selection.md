@@ -1,0 +1,38 @@
+# Introduction
+
+This page presents the algorithm we use for persistent target tracking. Our system is able to identify and ID plates across time. Having distinguished the available targets from one another, it then designates a primary target that it tries to aim and fire at consistently. The entire decision process for the algorithm is shown in the flowchart below.
+
+# Relevant Files
+- `aruw_vision/src/tracked_target.py`
+- `aruw_vision/src/target_tracker.py`
+- `aruw_vision/src/aim_turret.py`
+
+# Flowchart
+
+![flowchart](https://i.imgur.com/zd73KQ5.png)
+
+# Relevant code references
+
+## aim_turret.py
+
+1. Calls the darknet detector to build `frame_targets` on line 101
+2. Passes `frame_targets` to `target_tracker` to do the tracking update presented above on line 102
+
+## target_tracker.py
+
+1. Predicts the states of all its existing target ahead to the new frame's timestamp on lines 129-131
+2. Sorts the remaining existing targets and picks the closest to the newly detected target on lines 157-159
+3. Checks if the distance is within the threshold limit and initialize new target if it is not on lines 161-166
+4. Updates tracking for the successfully matched existing target and removes it from `existing_predictions` on lines 168-171
+5. Checks if the primary target currently exists on line 179
+6. Removes unmatched tracked targets that have exceeded the time threshold from `_tracked_targets` and updates the tracking states of those that have not yet exceeded the time threshold with their predicted states on lines 180-187
+7. If primary target does not current exist or was removed, choose new primary target on lines 189-190
+
+# Primary target selection
+
+The constructor of `TargetTracker` takes a `target_rank_fn` function reference parameter that is used as the key for selecting the primary target. Our `target_rank_fn` is currently a weighted sum of distance away from the turret and the skew angle of the target. The intention is for the `TargetTracker` to designate the easiest target to hit as the primary target since close and unskewed targets will be ranked first. 
+
+# Areas for improvement/ Roadmap
+
+- Clustering algorithm so that we can determine which plates belong to the same robot
+- Experiment with using a tracker to improve target correlation instead of relying on detections + distance to predictions alone
