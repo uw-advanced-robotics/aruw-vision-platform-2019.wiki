@@ -30,9 +30,11 @@ Standard Kalman Filter notation:
 
 @ denotes matrix multiplication
 
-We will use d to denote the number of state parameters and m to denote the number of measurement parameters.
+We will use **d** to denote the number of state parameters and **m** to denote the number of measurement parameters.
 
-A Simple linear Kalman filter estimates the state at each timestep, ![xk], by the following process. It first makes an estimation of the current state using the transition model: predicted state = transition matrix @ previous state vector + control matrix @ control vector. This is typically called the 'predict step'. We denote this predicted state at timestep k as ![xprimek]:.
+We use OpenCV's implementation of the Kalman Filter.
+
+A Simple linear Kalman filter estimates the state at each timestep, ![xk], by the following process. It first makes an estimation of the current state using the transition model: predicted state = transition matrix @ previous state vector + control matrix @ control vector. This is typically called the 'predict step'. We denote this predicted state at timestep k as ![xprimek]:
 
 ![transition]
 
@@ -54,9 +56,15 @@ The Kalman gain is then also used to give the optimal estimates for the error co
 
 We've skipped presenting all the maths relating to the calculating of covariance estimates because their derivation and presentation are pretty lengthy.
 
-However, intuitively, the Kalman gain, ![Kk], is a d x m matrix that maps from measurement space into state space, and it gives a measure of how much the filter trusts the measurement, ![zk], over the prediction, ![xprimek]. At the extreme where ![Kk] is a zero matrix, the update step above becomes ![nomeas] and the measurement is completely discarded. On the other extreme, ![Kk] converges to ![Hkinv], and the new state is just the measurement.
+However, intuitively, the Kalman gain, ![Kk], is a **d** x **m** matrix that maps from measurement space into state space, and it gives a measure of how much the filter trusts the measurement, ![zk], over the prediction, ![xprimek]. At the extreme where ![Kk] is a zero matrix, the update step above becomes ![nomeas] and the measurement is completely discarded. On the other extreme, ![Kk] converges to the pseudo inverse of ![Hk], and the new state is just based on the measurement.
 
-If the Kalman gain, ![Kk], is not large enough, then the error covariances, ![Pk], grows larger in magnitude each timestep, and the filter diverges.
+# The Big Problems
+
+While the linear Kalman filter is optimal for linear processes, it is obvious that robot movement is a non-linear process. Since our constant acceleration model for robot movement is wrong, error covariances, ![Pk], constantly increase in magnitude, and eventually our Kalman filter diverges.
+
+We've made a temporary workaround by resetting the Kalman filters when the error covariances get too large. However, this is clearly not ideal and we will be exploring state tracking and filtering algorithms more suited to our use case, such as the Extended Kalman Filter, Unscented Kalman Filter, Particle Filter, or even just moving averages, this next season. 
+
+There are other problems and mistakes we made in our implementation of the linear Kalman filters as well, and we will detail them in the individual sections below.
 
 [xk]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D
 [Fk]: https://latex.codecogs.com/gif.latex?F_%7Bk%7D
@@ -78,4 +86,3 @@ If the Kalman gain, ![Kk], is not large enough, then the error covariances, ![Pk
 [yk]: https://latex.codecogs.com/gif.latex?y_%7Bk%7D
 [update]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D%20%3D%20x%27_%7Bk%7D%20&plus;%20K_%7Bk%7Dy_%7Bk%7D
 [nomeas]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D%20%3D%20x%27_%7Bk%7D
-[Hkinv]: https://latex.codecogs.com/gif.latex?H_%7Bk%7D%5E%7B-1%7D
