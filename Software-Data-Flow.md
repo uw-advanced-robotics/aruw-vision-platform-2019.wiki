@@ -4,4 +4,4 @@ Our application is comprised of four main "nodes", which talk to each other via 
 
 These nodes are connected by many independent topics, some of which are only used as configuration from outside sources and don't actually connect two distinct nodes. The topic connections are illustrated below. Not shown is the camera input, taken directly into the vision node via the USB video device, and the serial output produced by the serial node
 
-![ROS Node and Topic diagram](https://github.com/WasabiFan/aruw-vision-platform-2019/wiki/images/topics-and-nodes.png)
+![ROS Node and Topic diagram](https://github.com/WasabiFan/aruw-vision-platform-2019/wiki/images/topics_and_nodes.png)
