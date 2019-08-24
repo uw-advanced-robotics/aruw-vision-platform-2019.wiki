@@ -1,0 +1,81 @@
+# Introduction 
+
+We keep track of our own odometry and tracked targets using simple linear kalman filters. All our kalman filters assume a constant acceleration model. We believe DJI has published a comprehensive article on the theory of linear kalman filters on the RoboMaster forums before last year so we will just give a brief introduction. There were multiple problems that we were unable to resolve this season so this page will be dedicated more to what we got wrong and the possible areas of improvement.
+
+# Theory Summary
+
+We will give a very brief and non-mathematically rigorous introduction of the Kalman filter.
+
+Standard Kalman Filter notation:
+
+![xk] - state vector, x, at timestep k
+
+![Fk] - transition matrix, F, at timestep, k
+
+![Bk] - control matrix, B, at timestep, k (we do not use this)
+
+![uk] - control vector, u, at timestep k (we do not use this)
+
+![Hk] - measurement matrix, H, at timestep, k
+
+![zk] - measurements, z, at timestep k
+
+![Qk] - process noise covariance, Q, at timestep k
+
+![Rk] - measurement noise covariance, R, at timestep k
+
+![Kk] - Kalman gain, K, at timestep k
+
+![Pk] - error covariances, P, at timestep k
+
+@ denotes matrix multiplication
+
+We will use d to denote the number of state parameters and m to denote the number of measurement parameters.
+
+A Simple linear Kalman filter estimates the state at each timestep, ![xk], by the following process. It first makes an estimation of the current state using the transition model: predicted state = transition matrix @ previous state vector + control matrix @ control vector. This is typically called the 'predict step'. We denote this predicted state at timestep k as ![xprimek]:.
+
+![transition]
+
+We don't use the control matrix and control vector so this simplifies to 
+
+![realtransition]
+
+for us.
+
+After obtaining ![xprimek], the filter obtains a more accurate reading by correcting it using the measurements acquired on this timestep. This is typically called the 'update step'. First it obtains what the measurements should be on this timestep based on the predicted ![xprimek]: predicted measurements = measurement matrix @ predicted state. We denote this predicted measurement at timestep k as ![zprimek].
+
+![measurement]
+
+It then calculates, ![yk], the difference between the actual measurement and the predicted measurements: ![deviation]. After that, it calculates the Kalman gain, ![Kk], using the process noise covariance, ![Qk], the measurement noise covariance, ![Rk], and the predicted error covariances, ![Pprimek] (calculation for ![Pprimek] not shown). It then uses the Kalman gain, ![Kk], to update the predicted state to get the optimal state estimate for this timestep:
+
+![update]
+
+The Kalman gain is then also used to give the optimal estimates for the error covariances, ![Pk].
+
+We've skipped presenting all the maths relating to the calculating of covariance estimates because their derivation and presentation are pretty lengthy.
+
+However, intuitively, the Kalman gain, ![Kk], is a d x m matrix that maps from measurement space into state space, and it gives a measure of how much the filter trusts the measurement, ![zk], over the prediction, ![xprimek]. At the extreme where ![Kk] is a zero matrix, the update step above becomes ![nomeas] and the measurement is completely discarded. On the other extreme, ![Kk] converges to ![Hkinv], and the new state is just the measurement.
+
+If the Kalman gain, ![Kk], is not large enough, then the error covariances, ![Pk], grows larger in magnitude each timestep, and the filter diverges.
+
+[xk]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D
+[Fk]: https://latex.codecogs.com/gif.latex?F_%7Bk%7D
+[Bk]: https://latex.codecogs.com/gif.latex?B_%7Bk%7D
+[uk]: https://latex.codecogs.com/gif.latex?u_%7Bk%7D
+[Hk]: https://latex.codecogs.com/gif.latex?H_%7Bk%7D
+[zk]: https://latex.codecogs.com/gif.latex?z_%7Bk%7D
+[Qk]: https://latex.codecogs.com/gif.latex?%5Ctexbf%7BQ_%7Bk%7D%7D
+[Rk]: https://latex.codecogs.com/gif.latex?%5Ctexbf%7BR_%7Bk%7D%7D
+[Kk]: https://latex.codecogs.com/gif.latex?%5Ctexbf%7BK_%7Bk%7D%7D
+[Pk]: https://latex.codecogs.com/gif.latex?%5Ctexbf%7BP_%7Bk%7D%7D
+[xprimek]: https://latex.codecogs.com/gif.latex?x%27_%7Bk%7D
+[transition]: https://latex.codecogs.com/gif.latex?x'_%7Bk%7D%20%3D%20F_%7Bk%7Dx_%7Bk-1%7D%20&plus;%20B_%7Bk%7Du_%7Bk%7D
+[realtransition]: https://latex.codecogs.com/gif.latex?x'_%7Bk%7D%20%3D%20F_%7Bk%7Dx_%7Bk-1%7D
+[zprimek]: https://latex.codecogs.com/gif.latex?z'_%7Bk%7D
+[Pprimek]: https://latex.codecogs.com/gif.latex?P'_%7Bk%7D
+[measurement]: https://latex.codecogs.com/gif.latex?z%27_%7Bk%7D%20%3D%20H_%7Bk%7Dx%27_%7Bk%7D
+[deviation]: https://latex.codecogs.com/gif.latex?y_%7Bk%7D%20%3D%20z_%7Bk%7D%20-%20z%27_%7Bk%7D
+[yk]: https://latex.codecogs.com/gif.latex?y_%7Bk%7D
+[update]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D%20%3D%20x%27_%7Bk%7D%20&plus;%20K_%7Bk%7Dy_%7Bk%7D
+[nomeas]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D%20%3D%20x%27_%7Bk%7D
+[Hkinv]: https://latex.codecogs.com/gif.latex?H_%7Bk%7D%5E%7B-1%7D
