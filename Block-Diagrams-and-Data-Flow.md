@@ -1,4 +1,4 @@
-These diagrams give a high-level overview of the architecture of our software and hardware. For details, see the [Software Data Flow page](https://github.com/WasabiFan/aruw-vision-platform-2019/wiki/Software-Data-Flow).
+These diagrams give a high-level overview of the architecture of our software and hardware, followed by detailed pictures of the data flow within our system.
 
 ## Hardware
 
@@ -16,7 +16,7 @@ Software is slightly more complex; the data connections, organized into blocks b
 
 The transform broadcaster is responsible for publishing data on how the robot is physically laid out. In addition to static transforms such as the relationship between the turret axis and the camera mounting on the turret, it also broadcasts dynamic transforms in response to sensor data from the serial node, such as the relationship between the robot chassis and the turret axis.
 
-The serial node does no processing other than acting as a relay between the serial line and the ROS topics our other nodes use. When messages arrive via serial, it parses them and publishes an appropriate message via ROS. When messages are published within the ROS ecosystem on a topic intended to be relayed out, it serializes the message and sends it via serial.
+The serial node does no processing other than acting as a relay between the serial line and the ROS topics our other nodes use. When messages arrive via serial, it parses them and publishes an appropriate message via ROS. When messages are published within the ROS ecosystem on a topic intended to be relayed out, it serializes the message and sends it via serial. The protocol is documented [here](https://github.com/WasabiFan/aruw-vision-platform-2019/wiki/Serial-Data-Protocol).
 
 The odometry node is responsible for fusing wheel movement data and IMU data, along with past measurements, and publishing true odometry which specifies the robot's location and velocity in 3D space relative to an arbitrary starting point. For the theory behind this operation, see our [page on Kalman Filters](https://github.com/WasabiFan/aruw-vision-platform-2019/wiki/Principle-Introduction-and-Theoretical-Support-Analysis:-Linear-Kalman-Filters).
 
