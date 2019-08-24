@@ -134,5 +134,5 @@ f. Investigate sources of lag so that we can remove the +0.03 fudge factor
 [labels]: https://latex.codecogs.com/gif.latex?%5Cb%7B1%7D%5E%7B2%7D&plus;%5Cb%7B2%7D%5E%7B2%7D&plus;%5Cb%7B3%7D%5E%7B2%7D
 [lvt]: https://latex.codecogs.com/gif.latex?%28L&plus;Vt%29%5E%7B2%7D
 [final]: https://latex.codecogs.com/gif.latex?%5B%5Cfrac%7Bax%5E%7B2%7D%20&plus;%20ay%5E%7B2%7D%20&plus;%20az%5E%7B2%7D%7D%7B4%7D%5Dt%5E%7B4%7D%20&plus;%20%5Bv_%7Bx%7Da_%7Bx%7D&plus;v_%7By%7Da_%7By%7D&plus;v_%7Bz%7Da_%7Bz%7D%5Dt%5E%7B3%7D%20&plus;%20%5Bv_%7Bx%7D%5E%7B2%7D&plus;v_%7By%7D%5E%7B2%7D&plus;v_%7Bz%7D%5E%7B2%7D&plus;a_%7Bx%7Dx%20&plus;a_%7By%7Dy&plus;a_%7Bz%7Dz-V%5E%7B2%7D%5Dt%5E%7B2%7D%20&plus;%20%5B2%28xv_%7Bx%7D&plus;yv_%7By%7D&plus;zv_%7Bz%7D-VL%29%5Dt%20&plus;%20%5Bx%5E%7B2%7D%20&plus;%20y%5E%7B2%7D%20&plus;%20z%5E%7B2%7D-L%5E%7B2%7D%5D%20%3D%200
-[pitchcalc]: https://latex.codecogs.com/gif.latex?sin%5Calpha%20%3D%20%5Cb%7B3%7D
+[pitchcalc]: https://latex.codecogs.com/gif.latex?sin%5Calpha%20%3D%20%5Cfrac%7B%5Cb%7B1%7D%7D%7BL&plus;Vt%7D
 [yawcalc]: https://latex.codecogs.com/gif.latex?tan%20%5Cbeta%20%3D%20%5Cfrac%7B%5Cb%7B2%7D%7D%7B%5Cb%7B1%7D%7D
