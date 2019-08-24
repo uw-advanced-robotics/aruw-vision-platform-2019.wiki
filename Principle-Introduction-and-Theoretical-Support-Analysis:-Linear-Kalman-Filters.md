@@ -48,7 +48,7 @@ After obtaining ![xprimek], the filter obtains a more accurate reading by correc
 
 ![measurement]
 
-It then calculates, ![yk], the difference between the actual measurement and the predicted measurements: ![deviation]. After that, it calculates the Kalman gain, ![Kk], using the process noise covariance, ![Qk], the measurement noise covariance, ![Rk], and the predicted error covariances, ![Pprimek] (calculation for ![Pprimek] not shown). It then uses the Kalman gain, ![Kk], to update the predicted state to get the optimal state estimate for this timestep:
+It then calculates, ![yk], the difference between the actual measurement, ![zk] and the predicted measurements: ![deviation]. After that, it calculates the Kalman gain, ![Kk], using the process noise covariance, ![Qk], the measurement noise covariance, ![Rk], and the predicted error covariances, ![Pprimek] (calculation for ![Pprimek] not shown). It then uses the Kalman gain, ![Kk], to update the predicted state to get the optimal state estimate for this timestep:
 
 ![update]
 
