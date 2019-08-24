@@ -16,7 +16,7 @@ Our project is mainly derived from the underlying approach of YOLO, or You Only 
 
 Our proposed model is as below:
 
-![](https://drive.google.com/uc?export=view&id=1WhQD_tUBW-xzFOnOTY8JYuLMwz-EeWl4)
+![](https://drive.google.com/uc?export=view&id=1LOVFANfgcbwV11bjpNaIeOQDI9RoNMTw)
 
 _Figure 1: High-level diagram of the proposed model. The encoder aggressively down samples the input image to greatly reduce the image spatially while maintaining high dimensionality. The Recurrent embedding at latent space allows model to learn temporal information while embedding at input layer provides high resolution input integrated over time. For prediction of smaller objects, YOLO layer is added at latent space and after it is upsampled once for predictions across various size._
 
