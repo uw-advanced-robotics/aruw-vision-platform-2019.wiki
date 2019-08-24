@@ -198,6 +198,8 @@ Process and measurement noise covariances were not well-tuned.
 
 - Using 2 separate Kalman filters to keep track of odometry was a big mistake. We should be combining the measurements into a single Kalman filter and let the filter do the error correction instead of manually doing error correction and relative calculations. To do this, we need to use an Extended Kalman Filter and define the function that maps all the current odometry state variables - linear and angular position and twist, to the next predicted state. For example, we currently use the four wheel odometry's chassis yaw predictions to calculate relative vx and vy. However, if we had used an Extended Kalman Filter, the state transition mathematical function would capture how the current state's yaw affects the predicted vx. 
 
+- Experiment with variable process and measurement covariances (![Qk] and ![Rk]) that vary with ![deltatalone]
+
 - Consider adding in user commands as a control vector for greater accuracy. However, these commands will likely have to be filtered due to latency. 
 
 [xk]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D
@@ -238,3 +240,4 @@ Process and measurement noise covariances were not well-tuned.
 [zs]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20v_%7Bx%7D%5C%5C%20v_%7By%7D%20%5Cend%7Bpmatrix%7D
 [zsi]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20roll%5C%5C%20pitch%5C%5C%20yaw%5C%5C%20%5Comega_%7Bx%7D%5C%5C%20%5Comega_%7By%7D%5C%5C%20%5Comega_%7Bz%7D%20%5Cend%7Bpmatrix%7D
 [Hsi]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
+[deltatalone]: https://latex.codecogs.com/gif.latex?%5Cdelta_t
