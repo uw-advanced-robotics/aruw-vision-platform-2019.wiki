@@ -202,9 +202,7 @@ Process and measurement noise covariances were not well-tuned.
 
 #### Areas for improvement:
 
-- Using 2 separate Kalman filters to keep track of odometry was a big mistake. We should be combining the measurements into a single Kalman filter and let the filter do the relative calculations instead of manually doing the relative calculations. For example, we currently use the four wheel odometry's yaw predictions from the chassis kalman filter to calculate relative vx and vy.
-
-To do this, one possible option is an Extended Kalman Filter which would require us to define the function that maps all the current odometry state variables - linear and angular position, velocity and acceleration - to the next predicted state. In the case above, if we had used an Extended Kalman Filter, the state transition mathematical function would simply capture how the current state's yaw affects the predicted vx. 
+- Using 2 separate Kalman filters to keep track of odometry was a big mistake. We should be combining the measurements into a single Kalman filter and let the filter do the relative calculations instead of manually doing the relative calculations. For example, we currently use the four wheel odometry's yaw predictions from the chassis kalman filter to calculate relative vx and vy. To do this, one possible option is an Extended Kalman Filter which would require us to define the function that maps all the current odometry state variables - linear and angular position, velocity and acceleration - to the next predicted state. In the case above, if we had used an Extended Kalman Filter, the state transition mathematical function would simply capture how the current state's yaw affects the predicted vx. 
 
 - Experiment with variable process and measurement covariances (![Qk] and ![Rk]) that vary with ![deltatalone]
 
