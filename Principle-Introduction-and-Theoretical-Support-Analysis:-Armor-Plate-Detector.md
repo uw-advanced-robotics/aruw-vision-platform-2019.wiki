@@ -1,4 +1,4 @@
-# Object Detection based armor plate detector
+# Object Detection Based Armor Plate Detector
 ## Introduction
 This page summarizes our approach in developing a single-stage object detector based on Convolutional Neural Networks for our armor plate detector algorithm.
 
