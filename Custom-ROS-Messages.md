@@ -76,7 +76,7 @@ Note: for the sentry, the main controller still sends back 4 readings for wheel 
 
 ## Topics using
 
-- "/serial/imu" (TODO: change the name of this topic so its more semantic)
+- serial/imu (TODO: change the name of this topic so its more semantic)
 
 ## Files using
 
