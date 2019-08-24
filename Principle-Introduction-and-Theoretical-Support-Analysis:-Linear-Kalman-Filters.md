@@ -76,7 +76,7 @@ We hope that other teams can study these mistakes and build upon them.
 
 ### Four wheel odometry
 
-Four wheel odometry keeps track of the odometry data of all four wheel mecanum drive robots using data from wheel motor encoders and the IMU onboard the MCB Type A. We primarily referred to [this paper](https://dacemirror.sci-hub.tw/journal-article/7eee4f02b97da1bba632b6e57aa7856e/conduraru2014.pdf) for the math to calculate the robot's odometry. In particular, we used equation (2) and fig. 3 on the pages labelled 589 and 590 
+Four wheel odometry keeps track of the odometry data of all four wheel mecanum drive robots using data from wheel motor encoders and the IMU onboard the MCB Type A. We primarily referred to [this paper](https://dacemirror.sci-hub.tw/journal-article/7eee4f02b97da1bba632b6e57aa7856e/conduraru2014.pdf) for the math to calculate the robot's odometry. In particular, we used equation (2) and fig. 3 on the pages labelled 589 and 590 (page 3 and 4 on the PDF linked).
 
 #### Relevant files: 
 - `aruw_odometry/src/four_wheel_mecanum_drive.py`
@@ -84,9 +84,47 @@ Four wheel odometry keeps track of the odometry data of all four wheel mecanum d
 #### Kalman filters:
 We use 2 Kalman filters. One Kalman filter is in the chassis frame of reference while the other Kalman filter is in the IMU frame of reference. 
 
+Per common notation, v for velocity, a for acceleration, ![omega] for angular velocity and ![alpha] for angular acceleration
+
 **Chassis Kalman Filter**
 
-state vector ![xk]: ![s]
+State vector ![xk]: ![s4]
+
+Transition Matrix ![Fk]:
+
+![deltat]
+
+![F4]
+
+Measurements ![zk]: ![z4]
+
+Measurements are calculated from the wheel RPMs
+
+Measurement Matrix ![Hk]:
+
+![H4]
+
+Process and measurement noise covariances were not well-tuned. 
+
+**IMU Kalman Filter**: 
+
+State vector ![xk]: ![si]
+
+Transition Matrix ![Fk]:
+
+![deltat]
+
+![Fi]
+
+Measurements ![zk]: ![zi]
+
+Measurements are raw measurements from the IMU onboard the MCB Type A, except ![om_wheels], which is obtained from the state estimate of the chassis kalman filter.
+
+Measurement Matrix ![Hk]:
+
+![Hi]
+
+Process and measurement noise covariances were not well-tuned. 
 
 #### Areas for improvement:
 
@@ -114,3 +152,15 @@ state vector ![xk]: ![s]
 [yk]: https://latex.codecogs.com/gif.latex?y_%7Bk%7D
 [update]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D%20%3D%20x%27_%7Bk%7D%20&plus;%20K_%7Bk%7Dy_%7Bk%7D
 [nomeas]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D%20%3D%20x%27_%7Bk%7D
+[s4]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20x%5C%5C%20y%5C%5C%20z%5C%5C%20chassis%7Eyaw%5C%5C%20v_%7Bx%7D%5C%5C%20v_%7By%7D%5C%5C%20v_%7Bz%7D%5C%5C%20%5Comega_%7Bz%7D%5C%5C%20a_%7Bx%7D%5C%5C%20a_%7By%7D%5C%5C%20a_%7Bz%7D%5C%5C%20%5Calpha_%7Bz%7D%20%5Cend%7Bpmatrix%7D
+[alpha]: https://latex.codecogs.com/gif.latex?%5Calpha
+[omega]: https://latex.codecogs.com/gif.latex?%5Comega
+[deltat]: https://latex.codecogs.com/gif.latex?%5Cdelta_%7Bt%7D%20%3D%20t_%7Bk%7D%20-%20t_%7Bk-1%7D
+[F4]: https://latex.codecogs.com/gif.latex?F_%7Bk%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%200%20%26%200%20%26%20%5Cfrac%7B1%7D%7B2%7D%5Cdelta_%7Bt%7D%5E%7B2%7D%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%200%20%26%200%20%26%20%5Cfrac%7B1%7D%7B2%7D%5Cdelta_%7Bt%7D%5E%7B2%7D%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%200%20%26%200%20%26%20%5Cfrac%7B1%7D%7B2%7D%5Cdelta_%7Bt%7D%5E%7B2%7D%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%200%20%26%200%20%26%20%5Cfrac%7B1%7D%7B2%7D%5Cdelta_%7Bt%7D%5E%7B2%7D%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%200%20%26%200%20%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%5Cend%7Bbmatrix%7D
+[H4]: https://latex.codecogs.com/gif.latex?H_%7Bk%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
+[z4]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20v_%7Bx%7D%5C%5C%20v_%7By%7D%5C%5C%20v_%7Bz%7D%5C%5C%20%5Comega_z%20%5Cend%7Bpmatrix%7D
+[si]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20roll%5C%5C%20pitch%5C%5C%20yaw%5C%5C%20%5Comega_x%5C%5C%20%5Comega_y%5C%5C%20%5Comega_z%5C%5C%20%5Calpha_x%5C%5C%20%5Calpha_y%5C%5C%20%5Calpha_z%20%5Cend%7Bpmatrix%7D
+[Fi]: https://latex.codecogs.com/gif.latex?F_%7Bk%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%200%20%26%20%5Cfrac%7B1%7D%7B2%7D%5Cdelta_%7Bt%7D%5E%7B2%7D%20%26%200%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%200%20%26%20%5Cfrac%7B1%7D%7B2%7D%5Cdelta_%7Bt%7D%5E%7B2%7D%20%26%200%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%200%20%26%20%5Cfrac%7B1%7D%7B2%7D%5Cdelta_%7Bt%7D%5E%7B2%7D%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%20%5Cdelta_%7Bt%7D%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%5C%5C%20%5Cend%7Bbmatrix%7D
+[Hi]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
+[om_wheels]: https://latex.codecogs.com/gif.latex?%5Comega_%7Bz%7D%7Ewheels
+[zi]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20roll%5C%5C%20pitch%5C%5C%20yaw%5C%5C%20%5Comega%7Bx%7D%5C%5C%20%5Comega%7By%7D%5C%5C%20%5Comega%7Bz%7D%5C%5C%20%5Comega%7Bz%7D%7Ewheels%20%5Cend%7Bpmatrix%7D
