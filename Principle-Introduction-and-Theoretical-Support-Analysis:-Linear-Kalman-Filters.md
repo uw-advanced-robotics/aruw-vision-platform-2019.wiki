@@ -56,7 +56,7 @@ The Kalman gain is then also used to give the optimal estimates for the error co
 
 We've skipped presenting all the maths relating to the calculating of covariance estimates because their derivation and presentation are pretty lengthy.
 
-However, intuitively, the Kalman gain, ![Kk], is a **d** x **m** matrix that maps from measurement space into state space, and it gives a measure of how much the filter trusts the measurement, ![zk], over the prediction, ![xprimek]. At the extreme where ![Kk] is a zero matrix, the update step above becomes ![nomeas] and the measurement is completely discarded. On the other extreme, ![Kk] converges to the pseudo inverse of ![Hk], and the new state is just based on the measurement.
+However, intuitively, the Kalman gain, ![Kk], is a **d** x **m** matrix that maps from measurement space into state space, and it gives a measure of how much the filter trusts the measurement, ![zk], over the prediction, ![xprimek]. Kalman gain increases with a larger process noise, ![Qk], and decreases with a larger measurement noise, ![Rk]. At the extreme where ![Kk] is a zero matrix, the update step above becomes ![nomeas] and the measurement is completely discarded. On the other extreme, ![Kk] converges to the pseudo inverse of ![Hk], and the new state is just based on the measurement.
 
 # The Big Problems
 
@@ -196,11 +196,50 @@ Process and measurement noise covariances were not well-tuned.
 
 #### Areas for improvement:
 
-- Using 2 separate Kalman filters to keep track of odometry was a big mistake. We should be combining the measurements into a single Kalman filter and let the filter do the error correction instead of manually doing error correction and relative calculations. To do this, we need to use an Extended Kalman Filter and define the function that maps all the current odometry state variables - linear and angular position and twist, to the next predicted state. For example, we currently use the four wheel odometry's chassis yaw predictions to calculate relative vx and vy. However, if we had used an Extended Kalman Filter, the state transition mathematical function would capture how the current state's yaw affects the predicted vx. 
+- Using 2 separate Kalman filters to keep track of odometry was a big mistake. We should be combining the measurements into a single Kalman filter and let the filter do the error correction instead of manually doing error correction and relative calculations. To do this, we need to use an Extended Kalman Filter and define the function that maps all the current odometry state variables - linear and angular position and twist, to the next predicted state. For example, we currently use the four wheel odometry's chassis yaw predictions to calculate relative vx and vy. However, if we had used an Extended Kalman Filter, the state transition mathematical function would simply capture how the current state's yaw affects the predicted vx. 
 
 - Experiment with variable process and measurement covariances (![Qk] and ![Rk]) that vary with ![deltatalone]
 
 - Consider adding in user commands as a control vector for greater accuracy. However, these commands will likely have to be filtered due to latency. 
+
+## Tracked target
+
+We track our targets across time using a simple linear kalman filter with a constant acceleration model adjusted for time deltas as well.
+
+For each tracked target, we match its current state measurement to the detected target that is closest to its predicted position. 
+
+#### Relevant files:
+- `aruw_odometry/src/tracked_target.py`
+
+#### Kalman filter:
+
+All variables are in the static ('odom') frame.
+
+State vector ![xk]:
+
+![st]
+
+Transition Matrix ![Fk]:
+
+![deltat]
+
+![Ft]
+
+Measurements ![zk]: 
+
+![zt]
+
+Measurements are calculated by converting 3-D readings from our depth camera into the static frame.
+
+Measurement Matrix ![Hk]:
+
+![Ht]
+
+Process and measurement noise covariances were not well-tuned. 
+
+#### Areas for improvement:
+- As was mentioned above, it seems like the linear kalman filter is not good enough.
+- Consider using velocity and acceleration data from our own odometry as a control vector
 
 [xk]: https://latex.codecogs.com/gif.latex?x_%7Bk%7D
 [Fk]: https://latex.codecogs.com/gif.latex?F_%7Bk%7D
