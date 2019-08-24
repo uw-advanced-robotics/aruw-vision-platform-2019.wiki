@@ -44,7 +44,9 @@ Model with best validation loss during was saved as checkpoint for inference.
 ## Detailed Breakdown (Quantization of weights)
 
 Neural Networks are normally trained with FP32, and a popular approach to increasing model inference speed and reducing size is quantization - where instead of FP32, the model can instead compute with FP16, INT8 or even INT4 with slight sacrifice in performance with respect to the choice of datatype. XNOR-Net maximizes this approach with the use of binary as the model's main datatype, introducing up to even 32X increase in inference speed on a CPU-based platform. Inspired from this, we utilize XNOR-based quantization in certain layers to further improve computational cost. 
+![Alt Text](https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-t4/Turing-Tensor-Core_30fps_FINAL_736x414.gif)
 
+NVIDIA's diagram comparing quantized weights' inference with new Tensor cores (source: https://www.nvidia.com/en-us/data-center/tensorcore/)
 
 [TODO BINARY WEIGHT QUANTIZATION(XNOR)]
 [TODO POSSIBLE IMPROVEMENTS]
