@@ -1,6 +1,6 @@
 # Introduction
 
-This page presents the algorithm we use for persistent target tracking. Our system is able to identify and ID plates across time. Having distinguished the available targets from one another, it then designates a primary target that it tries to aim and fire at consistently. The entire decision process for the algorithm is shown in the flowchart below.
+This page presents the algorithm we use for persistent target tracking. Our system is able to identify and ID plates across time. Having distinguished the available targets from one another, it then designates a primary target that it tries to aim and fire at consistently. 
 
 # Relevant Files
 - `aruw_vision/src/tracked_target.py`
@@ -8,6 +8,8 @@ This page presents the algorithm we use for persistent target tracking. Our syst
 - `aruw_vision/src/aim_turret.py`
 
 # Flowchart
+
+The entire decision process for the tracking algorithm is shown in the flowchart below.
 
 ![flowchart](https://i.imgur.com/zd73KQ5.png)
 
