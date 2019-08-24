@@ -39,7 +39,7 @@ _Figure 3: Optimization loss for YOLO(source: https://towardsdatascience.com/yol
 
 The first line of the loss computes L2 distance (Mean-Squared Error) of the model's predicted centroids (x,y) against the ground truth, while the second line computes the L2 distance between predicted width and height of each bounding box and the ground truth. The last three lines compute the logistic loss of model's prediction to identify if given region has/does not have object(s), and the appropriate class probabilities. 
 
-It is important to note that the loss calculates object probability, classification and localization separately, reducing the need for resolving positive-negative class imbalance with techniques such as hard sample mining or focal loss. Model with best validation loss during was saved as checkpoint for inference.
+It is important to note that the loss calculates object probability, classification and localization separately, reducing the need for resolving positive-negative class imbalance with techniques such as hard sample mining or focal loss. Model with best validation loss during training was saved as checkpoint for inference.
 
 ## Detailed Breakdown (Quantization)
 
