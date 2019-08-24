@@ -200,7 +200,7 @@ Measurement Matrix ![Hk]:
 
 Process and measurement noise covariances were not well-tuned. 
 
-#### Areas for improvement:
+#### Areas for improvement/ Roadmap:
 
 - Using 2 separate Kalman filters to keep track of odometry was a big mistake. We should be combining the measurements into a single Kalman filter and let the filter do the relative calculations instead of manually doing the relative calculations. For example, we currently use the four wheel odometry's yaw predictions from the chassis kalman filter to calculate relative vx and vy. To do this, one possible option is an Extended Kalman Filter which would require us to define the function that maps all the current odometry state variables - linear and angular position, velocity and acceleration - to the next predicted state. In the case above, if we had used an Extended Kalman Filter, the state transition mathematical function would simply capture how the current state's yaw affects the predicted vx. 
 
@@ -243,7 +243,7 @@ Measurement Matrix ![Hk]:
 
 Process and measurement noise covariances were not well-tuned. 
 
-#### Areas for improvement:
+#### Areas for improvement/ Roadmap:
 - As was mentioned above, it seems like the linear kalman filter is not good enough.
 - Consider using velocity and acceleration data from our own odometry as a control vector
 
