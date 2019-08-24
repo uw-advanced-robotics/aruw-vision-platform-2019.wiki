@@ -213,7 +213,7 @@ For each tracked target, we match its current state measurement to the detected 
 
 #### Kalman filter:
 
-All variables are in the static ('odom') frame.
+All variables are in the static ('odom') frame. Per common notation, v for velocity, a for acceleration.
 
 State vector ![xk]:
 
@@ -223,7 +223,7 @@ Transition Matrix ![Fk]:
 
 ![deltat]
 
-![Ft]
+![Fi]
 
 Measurements ![zk]: 
 
@@ -278,5 +278,8 @@ Process and measurement noise covariances were not well-tuned.
 [Hs]: https://latex.codecogs.com/gif.latex?H_%7Bk%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
 [zs]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20v_%7Bx%7D%5C%5C%20v_%7By%7D%20%5Cend%7Bpmatrix%7D
 [zsi]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20roll%5C%5C%20pitch%5C%5C%20yaw%5C%5C%20%5Comega_%7Bx%7D%5C%5C%20%5Comega_%7By%7D%5C%5C%20%5Comega_%7Bz%7D%20%5Cend%7Bpmatrix%7D
-[Hsi]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
+[Hsi]: https://latex.codecogs.com/gif.latex?H_%7Bk%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
 [deltatalone]: https://latex.codecogs.com/gif.latex?%5Cdelta_t
+[st]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20x%5C%5C%20y%5C%5C%20z%5C%5C%20v_%7Bx%7D%5C%5C%20v_%7By%7D%5C%5C%20v_%7Bz%7D%5C%5C%20a_%7Bx%7D%5C%5C%20a_%7By%7D%5C%5C%20a_%7Bz%7D%20%5Cend%7Bpmatrix%7D
+[zt]: https://latex.codecogs.com/gif.latex?%5Cbegin%7Bpmatrix%7D%20x%5C%5C%20y%5C%5C%20z%20%5Cend%7Bpmatrix%7D
+[Ht]: https://latex.codecogs.com/gif.latex?H_%7Bk%7D%20%3D%20%5Cbegin%7Bbmatrix%7D%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%5C%5C%200%20%26%200%20%26%201%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%26%200%20%5Cend%7Bbmatrix%7D
