@@ -68,7 +68,7 @@ As such, we will be exploring other state tracking and filtering algorithms more
 
 We also did not spend enough time tuning the noise covariances, process noise ![Qk] and measurement noise ![Rk], of our Kalman Filters.
 
-There are other problems and mistakes we made in our implementation of the linear Kalman filters as well, and we will detail them in the individual sections below.
+There were other problems and mistakes that we made in our implementation of the linear Kalman filters as well, and we will detail them in the individual sections below.
 
 We hope that other teams can study these mistakes and build upon them.
 
