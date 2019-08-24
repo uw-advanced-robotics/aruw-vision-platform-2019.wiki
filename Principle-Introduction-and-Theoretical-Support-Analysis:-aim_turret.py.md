@@ -56,7 +56,9 @@ Relevant lines: 197-218
 
 a. Obtain the target's relative translations by subtracting our own position and velocities from the target's and then multiplying them by q1-inverse then q2-inverse
 
-b. Do the same for gravity acceleration by multiplying (0, 0, -9.8) by q1-inverse then q2-inverse
+b. Obtain the target's relative acceleration by multiplying its acceleration in the static frame by q1-inverse then q2-inverse
+
+c. Do the same for gravity acceleration by multiplying (0, 0, -9.8) by q1-inverse then q2-inverse
 
 ## 4. Ballistics calculation
 
