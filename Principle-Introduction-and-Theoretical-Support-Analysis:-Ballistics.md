@@ -54,7 +54,7 @@ c. Invert q1 and q2 for ease of frame transforms. Since `static frame --q2--q1--
 
 Relevant lines: 197-218
 
-a. Obtain the target's position, velocity and acceleration relative to the base turret frame by subtracting our own position, velocities and accelerations from the target's and then multiplying them by q1-inverse then q2-inverse. Note: for production we currently have target acceleration set to 0 due to there being [too much noise for acceleration in our target tracking Kalman Filters](https://github.com/WasabiFan/aruw-vision-platform-2019/wiki/Principle-Introduction-and-Theoretical-Support-Analysis:-Linear-Kalman-Filters#the-big-problems).
+a. Obtain the target's position, velocity and acceleration relative to the base turret frame by subtracting our own position, velocities and accelerations from the target's and then multiplying them by q1-inverse then q2-inverse. Note: for production we currently have target acceleration set to 0 due to there being [too much noise for acceleration in our target tracking Kalman Filters](https://github.com/uw-advanced-robotics/aruw-vision-platform-2019/wiki/Principle-Introduction-and-Theoretical-Support-Analysis:-Linear-Kalman-Filters#the-big-problems).
 
 b. Obtain acceleration due to gravity in the turret base frame by multiplying (0, 0, -9.8) by q1-inverse then q2-inverse
 

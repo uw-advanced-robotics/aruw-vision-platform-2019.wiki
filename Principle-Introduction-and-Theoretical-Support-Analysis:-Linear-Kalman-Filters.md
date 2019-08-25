@@ -212,7 +212,7 @@ Process and measurement noise covariances were not well-tuned.
 
 We track our targets across time using a simple linear kalman filter with a constant acceleration model adjusted for time deltas as well.
 
-For each tracked target, we match its current state measurement to the detected target that is closest to its predicted position. For more information, see: https://github.com/WasabiFan/aruw-vision-platform-2019/wiki/Principle-Introduction-and-Theoretical-Support-Analysis:-Target-Tracking-and-Target-Selection
+For each tracked target, we match its current state measurement to the detected target that is closest to its predicted position. For more information, see: https://github.com/uw-advanced-robotics/aruw-vision-platform-2019/wiki/Principle-Introduction-and-Theoretical-Support-Analysis:-Target-Tracking-and-Target-Selection
 
 #### Relevant files:
 - `aruw_odometry/src/tracked_target.py`
