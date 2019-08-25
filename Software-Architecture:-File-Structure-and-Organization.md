@@ -66,11 +66,10 @@
 │   ├── aruw-tiny-V2_prod.weights               trained weights for plate detector
 │   ├── aruw.data                               data config for plate detector
 │   ├── aruw.names                              plate detector classes
-│   └── rune-game-detector.cascade              rune game detector Haar cascade
+├── darknet-aruw                                fork of darknet neural network library with custom edits
 ├── scripts
-│   ├── choose-log-file.py                      helper script which picks an available log file name for this session 
-│   ├── configure-service.sh                    utility to enable/disable automatic service
-│   ├── shutdown-switch-watcher.py              background script to watch for shutdown switch
-│   └── startup.sh                              main launch script run by service
-
+    ├── choose-log-file.py                      helper script which picks an available log file name for this session 
+    ├── configure-service.sh                    utility to enable/disable automatic service
+    ├── shutdown-switch-watcher.py              background script to watch for shutdown switch
+    └── startup.sh                              main launch script run by service
 ```
